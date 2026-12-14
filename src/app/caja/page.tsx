@@ -176,14 +176,14 @@ export default function CashPage() {
     const typeLabel: Record<string, string> = { SALE: 'Venta', EXPENSE: 'Gasto', INCOME: 'Ingreso', DEBT_COLLECTION: 'Cobro', DEBT_PAYMENT: 'Pago deuda' };
 
     return (
-        <div className="min-h-screen bg-gray-50 flex flex-col p-4">
-            <header className="w-full flex items-center justify-between mb-8 max-w-6xl mx-auto">
+        <div className="min-h-screen bg-gray-50 flex flex-col p-4 pb-6">
+            <header className="w-full flex items-center justify-between gap-3 mb-6 md:mb-8 max-w-6xl mx-auto">
                 <h1 className="text-2xl font-bold text-gray-800">Caja Central</h1>
                 <div className="flex gap-2">
-                    <button onClick={() => setShowModal(true)} className="px-4 py-2 bg-gray-800 text-white rounded-xl flex items-center gap-2 font-bold shadow-md hover:bg-gray-700">
+                    <button onClick={() => setShowModal(true)} className="px-4 py-3 min-h-12 bg-gray-800 text-white rounded-xl flex items-center gap-2 font-bold shadow-md hover:bg-gray-700 text-sm md:text-base">
                         <Plus className="w-5 h-5" /> Movimiento
                     </button>
-                    <button onClick={fetchBalance} className="p-2 text-blue-600 hover:bg-blue-50 rounded-full">
+                    <button onClick={fetchBalance} className="min-h-12 min-w-12 inline-flex items-center justify-center text-blue-600 hover:bg-blue-50 rounded-xl" aria-label="Actualizar">
                         <RefreshCw className={`w-6 h-6 ${loading ? 'animate-spin' : ''}`} />
                     </button>
                 </div>

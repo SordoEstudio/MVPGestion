@@ -3,6 +3,7 @@
 :root {
   --background: #f9fafb;
   --foreground: #111827;
+  --mobile-nav-h: 4.5rem;
 }
 
 @theme inline {
@@ -19,10 +20,22 @@
   }
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Mobile: tipografía y espaciado un poco más generosos (rem de Tailwind) */
+@media (max-width: 767px) {
+  html {
+    font-size: 17px;
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
 /* Inputs, selects y fechas: siempre fondo claro y texto oscuro (como el resto de la app) */
@@ -35,6 +48,7 @@ select,
 textarea {
   color: #111827;
   background: #ffffff;
+  font-size: 16px; /* evita zoom automático en iOS */
 }
 input[type="date"],
 input[type="datetime-local"],

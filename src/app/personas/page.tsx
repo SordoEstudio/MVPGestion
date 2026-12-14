@@ -199,17 +199,17 @@ export default function PeoplePage() {
         <div className="min-h-screen bg-gray-50 flex flex-col p-4 md:p-8">
             <header className="flex items-center justify-between mb-8 max-w-5xl mx-auto w-full">
                 <h1 className="text-3xl font-bold text-gray-800">Personas</h1>
-                <button onClick={() => setShowForm(true)} className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl flex items-center gap-2 font-bold shadow-md transition-all active:scale-95">
+                <button onClick={() => setShowForm(true)} className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 min-h-12 rounded-xl flex items-center gap-2 font-bold shadow-md transition-all active:scale-95">
                     <Plus className="w-5 h-5" /> Nuevo
                 </button>
             </header>
 
             {/* FILTERS */}
             <div className="max-w-5xl mx-auto w-full mb-6 flex flex-col sm:flex-row gap-4">
-                <div className="flex bg-white p-1 rounded-xl shadow-sm border border-gray-200">
-                    <button onClick={() => setFilterType('ALL')} className={`px-4 py-2 rounded-lg font-medium transition-colors ${filterType === 'ALL' ? 'bg-gray-100 text-gray-900' : 'text-gray-700 hover:bg-gray-50'}`}>Todos</button>
-                    <button onClick={() => setFilterType('CLIENT')} className={`px-4 py-2 rounded-lg font-medium transition-colors ${filterType === 'CLIENT' ? 'bg-blue-100 text-blue-800' : 'text-gray-700 hover:bg-gray-50'}`}>Clientes</button>
-                    <button onClick={() => setFilterType('PROVIDER')} className={`px-4 py-2 rounded-lg font-medium transition-colors ${filterType === 'PROVIDER' ? 'bg-purple-100 text-purple-800' : 'text-gray-700 hover:bg-gray-50'}`}>Proveedores</button>
+                <div className="flex bg-white p-1 rounded-xl shadow-sm border border-gray-200 overflow-x-auto">
+                    <button onClick={() => setFilterType('ALL')} className={`px-4 py-2.5 min-h-11 rounded-lg font-semibold text-sm transition-colors whitespace-nowrap ${filterType === 'ALL' ? 'bg-gray-100 text-gray-900' : 'text-gray-700 hover:bg-gray-50'}`}>Todos</button>
+                    <button onClick={() => setFilterType('CLIENT')} className={`px-4 py-2.5 min-h-11 rounded-lg font-semibold text-sm transition-colors whitespace-nowrap ${filterType === 'CLIENT' ? 'bg-blue-100 text-blue-800' : 'text-gray-700 hover:bg-gray-50'}`}>Clientes</button>
+                    <button onClick={() => setFilterType('PROVIDER')} className={`px-4 py-2.5 min-h-11 rounded-lg font-semibold text-sm transition-colors whitespace-nowrap ${filterType === 'PROVIDER' ? 'bg-purple-100 text-purple-800' : 'text-gray-700 hover:bg-gray-50'}`}>Proveedores</button>
                 </div>
                 <div className="flex-1 relative">
                     <SearchInput
@@ -239,9 +239,9 @@ export default function PeoplePage() {
                                         {person.phone && <span className="text-gray-600 text-sm">📞 {person.phone}</span>}
                                     </div>
                                 </div>
-                                <div className="opacity-0 group-hover:opacity-100 transition-opacity flex gap-2">
-                                    <button onClick={() => startEdit(person)} className="p-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-full"><Edit2 className="w-4 h-4" /></button>
-                                    <button onClick={() => handleDelete(person.id)} className="p-2 text-gray-600 hover:text-red-600 hover:bg-red-50 rounded-full"><Trash2 className="w-4 h-4" /></button>
+                                <div className="opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity flex gap-1">
+                                    <button onClick={() => startEdit(person)} className="min-h-10 min-w-10 inline-flex items-center justify-center text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-full" aria-label="Editar"><Edit2 className="w-4 h-4" /></button>
+                                    <button onClick={() => handleDelete(person.id)} className="min-h-10 min-w-10 inline-flex items-center justify-center text-gray-600 hover:text-red-600 hover:bg-red-50 rounded-full" aria-label="Eliminar"><Trash2 className="w-4 h-4" /></button>
                                 </div>
                             </div>
 

@@ -47,7 +47,7 @@ export function DataTable<T>({
               return (
                 <th
                   key={col.key}
-                  className={`p-3 ${alignClass(col.align)} ${sortable ? 'cursor-pointer hover:text-gray-900' : ''}`}
+                  className={`p-3.5 md:p-3 ${alignClass(col.align)} ${sortable ? 'cursor-pointer hover:text-gray-900' : ''}`}
                   onClick={
                     sortable
                       ? () => onSort(col.sortKey ?? col.key)
@@ -81,7 +81,7 @@ export function DataTable<T>({
                 {columns.map((col) => (
                   <td
                     key={col.key}
-                    className={`p-3 text-gray-900 ${alignClass(col.align)}`}
+                    className={`p-3.5 md:p-3 text-gray-900 ${alignClass(col.align)}`}
                   >
                     {col.render != null
                       ? col.render(row)

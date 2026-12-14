@@ -186,20 +186,20 @@ export default function ExpensesPage() {
     const filteredProducts = products.filter(p => p.name.toLowerCase().includes(productSearch.toLowerCase()));
 
     return (
-        <div className="min-h-screen bg-gray-50 flex flex-col md:flex-row p-4 gap-4 h-screen overflow-hidden">
+        <div className="min-h-[calc(100dvh-var(--mobile-nav-h)-env(safe-area-inset-bottom))] md:min-h-screen bg-gray-50 flex flex-col md:flex-row p-3 md:p-4 gap-3 md:gap-4 h-[calc(100dvh-var(--mobile-nav-h)-env(safe-area-inset-bottom))] md:h-screen overflow-hidden">
 
             {/* LEFT: INPUT AREA */}
-            <div className="flex-1 flex flex-col bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div className="flex-1 flex flex-col bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden min-h-0">
                 <div className="p-4 border-b border-gray-100">
                     <h1 className="text-xl font-bold text-gray-800">Registrar Compra / Gasto</h1>
                 </div>
 
                 <div className="p-4 bg-gray-50 border-b">
-                    <label className="block text-xs font-bold text-gray-700 uppercase mb-1">PROVEEDOR</label>
+                    <label className="block text-xs font-bold text-gray-700 uppercase mb-2">PROVEEDOR</label>
                     <div className="relative">
-                        <User className="absolute left-3 top-3 h-5 w-5 text-gray-600" />
+                        <User className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-600" />
                         <select
-                            className="w-full pl-10 pr-4 py-2 rounded-xl border border-gray-200 bg-white"
+                            className="w-full pl-10 pr-4 py-3 min-h-12 rounded-xl border border-gray-200 bg-white text-base"
                             value={selectedProviderId}
                             onChange={e => setSelectedProviderId(e.target.value)}
                         >
@@ -212,17 +212,17 @@ export default function ExpensesPage() {
                 <div className="flex-1 overflow-y-auto p-4 space-y-6">
 
                     {/* TABS */}
-                    <div className="flex p-1 bg-gray-100 rounded-lg">
-                        <button onClick={() => setItemMode('MANUAL')} className={`flex-1 py-1 rounded-md font-medium text-sm transition-all ${itemMode === 'MANUAL' ? 'bg-white shadow text-gray-900' : 'text-gray-700'}`}>Manual / Gasto</button>
-                        <button onClick={() => setItemMode('PRODUCT')} className={`flex-1 py-1 rounded-md font-medium text-sm transition-all ${itemMode === 'PRODUCT' ? 'bg-white shadow text-gray-900' : 'text-gray-700'}`}>Reposición Productos</button>
+                    <div className="flex p-1 bg-gray-100 rounded-xl">
+                        <button onClick={() => setItemMode('MANUAL')} className={`flex-1 py-3 min-h-12 rounded-lg font-semibold text-sm transition-all ${itemMode === 'MANUAL' ? 'bg-white shadow text-gray-900' : 'text-gray-700'}`}>Manual / Gasto</button>
+                        <button onClick={() => setItemMode('PRODUCT')} className={`flex-1 py-3 min-h-12 rounded-lg font-semibold text-sm transition-all ${itemMode === 'PRODUCT' ? 'bg-white shadow text-gray-900' : 'text-gray-700'}`}>Reposición Productos</button>
                     </div>
 
                     {itemMode === 'MANUAL' ? (
                         <div className="space-y-4 animate-in fade-in">
                             <div>
-                                <label className="text-xs font-bold text-gray-700 uppercase">Categoría</label>
+                                <label className="text-xs font-bold text-gray-700 uppercase mb-1.5 block">Categoría</label>
                                 <select
-                                    className="w-full p-2 border rounded-lg bg-white"
+                                    className="w-full p-3 min-h-12 border rounded-xl bg-white text-base"
                                     value={manualCategory}
                                     onChange={e => setManualCategory(e.target.value)}
                                 >
@@ -230,26 +230,26 @@ export default function ExpensesPage() {
                                 </select>
                             </div>
                             <div>
-                                <label className="text-xs font-bold text-gray-700 uppercase">Descripción</label>
+                                <label className="text-xs font-bold text-gray-700 uppercase mb-1.5 block">Descripción</label>
                                 <input
                                     type="text"
-                                    className="w-full p-2 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-600 bg-white"
+                                    className="w-full p-3 min-h-12 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-600 bg-white text-base"
                                     placeholder="Ej: Factura luz"
                                     value={manualDesc}
                                     onChange={e => setManualDesc(e.target.value)}
                                 />
                             </div>
                             <div>
-                                <label className="text-xs font-bold text-gray-600 uppercase">Total ($)</label>
+                                <label className="text-xs font-bold text-gray-600 uppercase mb-1.5 block">Total ($)</label>
                                 <input
                                     type="number"
-                                    className="w-full p-2 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-600 bg-white"
+                                    className="w-full p-3 min-h-12 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-600 bg-white text-base"
                                     placeholder="0.00"
                                     value={manualAmount}
                                     onChange={e => setManualAmount(e.target.value)}
                                 />
                             </div>
-                            <button onClick={addManualItem} className="w-full py-2 bg-gray-800 text-white rounded-lg font-bold">Agregar Item</button>
+                            <button onClick={addManualItem} className="w-full py-3.5 min-h-12 bg-gray-800 text-white rounded-xl font-bold text-base">Agregar Item</button>
                         </div>
                     ) : (
                         <div className="space-y-4 animate-in fade-in">
@@ -257,17 +257,16 @@ export default function ExpensesPage() {
                                 value={productSearch}
                                 onChange={setProductSearch}
                                 placeholder="Buscar producto..."
-                                className="[&_input]:py-2 [&_input]:rounded-lg [&_input]:pl-10"
                             />
-                            <div className="max-h-60 overflow-y-auto border rounded-lg">
+                            <div className="max-h-60 overflow-y-auto border rounded-xl">
                                 {filteredProducts.map(p => (
-                                    <button key={p.id} onClick={() => addProductItem(p)} className="w-full text-left p-2 hover:bg-blue-50 border-b flex justify-between items-center group">
-                                        <span className="font-medium text-gray-800">{p.name}</span>
-                                        <Plus className="w-4 h-4 text-gray-600 group-hover:text-blue-500" />
+                                    <button key={p.id} onClick={() => addProductItem(p)} className="w-full text-left p-3.5 min-h-12 hover:bg-blue-50 active:bg-blue-50 border-b flex justify-between items-center group">
+                                        <span className="font-medium text-gray-800 text-base">{p.name}</span>
+                                        <Plus className="w-5 h-5 text-gray-600 group-hover:text-blue-500" />
                                     </button>
                                 ))}
                             </div>
-                            <p className="text-xs text-gray-700 text-center">Toca un producto para agregarlo. Luego edita su costo.</p>
+                            <p className="text-sm text-gray-700 text-center">Toca un producto para agregarlo. Luego edita su costo.</p>
                         </div>
                     )}
 
