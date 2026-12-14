@@ -2,12 +2,12 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { supabase } from '@/lib/supabase';
 import { Product, Person, type ProductWithCategory } from '@/lib/types';
 import { useRouter } from 'next/navigation';
 import { toast } from 'react-hot-toast';
-import { Wallet, CreditCard, User, X, Plus, Trash, Grid, List, TrendingDown, DollarSign } from 'lucide-react';
+import { Wallet, CreditCard, User, X, Plus, Trash, Grid, List, TrendingDown, DollarSign, ChevronUp, ChevronDown } from 'lucide-react';
 import { SearchInput } from '@/components/SearchInput';
 import { ProductCard } from '@/components/ProductCard';
 import { useCart, type CartItem } from '@/contexts/CartContext';
@@ -53,11 +53,25 @@ export default function SalesPage() {
     const [productSearch, setProductSearch] = useState('');
     const [categoryFilter, setCategoryFilter] = useState<number | 'ALL'>('ALL');
     const [showNewPersonModal, setShowNewPersonModal] = useState(false);
+    const [ticketExpanded, setTicketExpanded] = useState(false);
+    const cartListRef = useRef<HTMLDivElement>(null);
     const [newPersonName, setNewPersonName] = useState('');
 
     useEffect(() => {
         fetchData();
     }, []);
+
+    useEffect(() => {
+        if (cart.length === 0) {
+            setTicketExpanded(false);
+            return;
+        }
+        const el = cartListRef.current;
+        if (!el) return;
+        requestAnimationFrame(() => {
+            el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+        });
+    }, [cart.length]);
 
     const fetchData = async () => {
         try {
@@ -377,39 +391,59 @@ export default function SalesPage() {
                 )}
             </div>
 
-            {/* TICKET — capped on mobile so products keep most of the screen */}
-            <div className="w-full md:w-80 bg-white shadow-xl z-10 flex flex-col flex-shrink-0 border-t md:border-l border-gray-200
-              max-md:h-[32dvh] max-md:max-h-[280px] max-md:min-h-[180px] md:h-screen">
-                <div className="px-3 py-2 bg-gray-50 border-b border-gray-200 flex justify-between items-center flex-shrink-0">
-                    <h2 className="text-base font-bold text-gray-800">
-                        Ticket{cart.length > 0 ? ` (${cart.length})` : ''}
-                    </h2>
+            {/* TICKET — crece con ítems; se puede ampliar en mobile */}
+            <div
+                className={`w-full md:w-80 bg-white shadow-xl z-10 flex flex-col flex-shrink-0 border-t md:border-l border-gray-200 transition-[height] duration-200 ease-out md:h-screen md:max-h-none ${
+                    cart.length === 0
+                        ? 'max-md:h-[22dvh] max-md:min-h-[160px]'
+                        : ticketExpanded
+                            ? 'max-md:h-[58dvh] max-md:min-h-[340px]'
+                            : 'max-md:h-[46dvh] max-md:min-h-[300px]'
+                }`}
+            >
+                <div className="px-3 py-2 bg-gray-50 border-b border-gray-200 flex justify-between items-center gap-2 flex-shrink-0">
+                    <div className="flex items-center gap-1 min-w-0">
+                        {cart.length > 0 && (
+                            <button
+                                type="button"
+                                className="md:hidden min-h-10 min-w-10 inline-flex items-center justify-center rounded-lg text-gray-600 active:bg-gray-200"
+                                onClick={() => setTicketExpanded((v) => !v)}
+                                aria-label={ticketExpanded ? 'Reducir ticket' : 'Ampliar ticket'}
+                                aria-pressed={ticketExpanded}
+                            >
+                                {ticketExpanded ? <ChevronDown className="w-5 h-5" /> : <ChevronUp className="w-5 h-5" />}
+                            </button>
+                        )}
+                        <h2 className="text-base font-bold text-gray-800 truncate">
+                            Ticket{cart.length > 0 ? ` (${cart.length})` : ''}
+                        </h2>
+                    </div>
                     {cart.length > 0 && (
-                        <button type="button" onClick={() => { if (confirm('¿Vaciar todo el carrito?')) clearCart(); }} className="text-sm font-bold text-red-600 px-2 py-1 min-h-10">Limpiar</button>
+                        <button type="button" onClick={() => { if (confirm('¿Vaciar todo el carrito?')) clearCart(); }} className="text-sm font-bold text-red-600 px-2 py-1 min-h-10 shrink-0">Limpiar</button>
                     )}
                 </div>
-                <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-2.5 py-2 space-y-2">
+                <div ref={cartListRef} className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-2.5 py-2 space-y-1.5">
                     {cart.length === 0 && (
-                        <p className="text-center text-gray-400 text-sm py-4">Tocá un producto para agregarlo</p>
+                        <p className="text-center text-gray-400 text-sm py-3">Tocá un producto para agregarlo</p>
                     )}
                     {cart.map((item, idx) => (
-                        <div key={idx} className="flex justify-between items-center gap-2 text-sm py-1.5 border-b border-gray-50">
+                        <div key={idx} className="flex justify-between items-center gap-2 text-sm py-1 border-b border-gray-50">
                             <div className="min-w-0 flex-1">
-                                <div className="font-semibold text-gray-800 truncate text-sm">{item.name}</div>
-                                <div className="flex items-center gap-2 mt-1">
-                                    <button type="button" onClick={() => { const step = item.quantity >= 1 ? 1 : 0.001; const next = item.quantity - step; if (next <= 0) setCart(prev => prev.filter((_, i) => i !== idx)); else setCart(prev => prev.map((it, i) => i === idx ? { ...it, quantity: next } : it)); }} className="min-w-10 min-h-10 w-10 h-10 rounded-lg bg-gray-100 active:bg-gray-200 flex items-center justify-center text-gray-700 font-bold leading-none text-lg">−</button>
+                                <div className="font-semibold text-gray-800 truncate text-sm leading-tight">{item.name}</div>
+                                <div className="flex items-center gap-1.5 mt-1">
+                                    <button type="button" onClick={() => { const step = item.quantity >= 1 ? 1 : 0.001; const next = item.quantity - step; if (next <= 0) setCart(prev => prev.filter((_, i) => i !== idx)); else setCart(prev => prev.map((it, i) => i === idx ? { ...it, quantity: next } : it)); }} className="min-w-9 min-h-9 w-9 h-9 rounded-lg bg-gray-100 active:bg-gray-200 flex items-center justify-center text-gray-700 font-bold leading-none text-lg">−</button>
                                     <span className="text-sm text-gray-800 tabular-nums min-w-[2.5ch] text-center font-semibold">
                                         {item.quantity >= 1 ? Math.round(item.quantity) : item.quantity}
                                         {(item as ProductWithCategory).units?.symbol && (
                                             <span className="text-gray-500 ml-0.5">{(item as ProductWithCategory).units!.symbol}</span>
                                         )}
                                     </span>
-                                    <button type="button" onClick={() => setCart(prev => prev.map((it, i) => i === idx ? { ...it, quantity: it.quantity + (it.quantity >= 1 ? 1 : 0.001) } : it))} className="min-w-10 min-h-10 w-10 h-10 rounded-lg bg-gray-100 active:bg-gray-200 flex items-center justify-center text-gray-700 font-bold leading-none text-lg">+</button>
+                                    <button type="button" onClick={() => setCart(prev => prev.map((it, i) => i === idx ? { ...it, quantity: it.quantity + (it.quantity >= 1 ? 1 : 0.001) } : it))} className="min-w-9 min-h-9 w-9 h-9 rounded-lg bg-gray-100 active:bg-gray-200 flex items-center justify-center text-gray-700 font-bold leading-none text-lg">+</button>
                                 </div>
                             </div>
-                            <div className="flex items-center gap-1 flex-shrink-0">
-                                <span className="font-bold text-gray-900 text-sm">${(item.price * item.quantity).toLocaleString()}</span>
-                                <button type="button" onClick={() => removeFromCart(idx)} className="text-red-500 min-h-10 min-w-10 inline-flex items-center justify-center text-xl" aria-label="Quitar">&times;</button>
+                            <div className="flex items-center gap-0.5 flex-shrink-0">
+                                <span className="font-bold text-gray-900 text-sm tabular-nums">${(item.price * item.quantity).toLocaleString()}</span>
+                                <button type="button" onClick={() => removeFromCart(idx)} className="text-red-500 min-h-9 min-w-9 inline-flex items-center justify-center text-xl" aria-label="Quitar">&times;</button>
                             </div>
                         </div>
                     ))}
@@ -417,7 +451,7 @@ export default function SalesPage() {
                 <div className="px-3 py-2.5 bg-gray-50 border-t border-gray-200 space-y-2 flex-shrink-0">
                     <div className="flex justify-between items-center text-lg font-bold text-gray-900">
                         <span>Total</span>
-                        <span>${calculateTotal().toLocaleString()}</span>
+                        <span className="tabular-nums">${calculateTotal().toLocaleString()}</span>
                     </div>
                     <div className="grid grid-cols-5 gap-1">
                         <button type="button" onClick={() => { const t = calculateTotal(); if (cart.length === 0) return; setPayments([{ method: 'CASH', amount: t }]); setCurrentAmountInput('0'); setSelectedCustomer(null); setShowCustomerSelection(false); setShowPaymentModal(true); }} disabled={cart.length === 0} className="col-span-2 py-3 min-h-12 bg-emerald-600 active:bg-emerald-700 disabled:bg-gray-300 text-white text-sm font-bold rounded-l-xl transition-all" title="Cobrar todo en efectivo">Efectivo</button>
