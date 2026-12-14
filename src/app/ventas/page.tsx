@@ -265,72 +265,83 @@ export default function SalesPage() {
     };
 
     return (
-        <div className="flex h-[calc(100dvh-var(--mobile-nav-h)-env(safe-area-inset-bottom))] md:h-screen flex-col md:flex-row bg-gray-100 relative overflow-hidden">
-            <div className="flex-1 flex flex-col min-h-0 p-3 md:p-3 overflow-hidden">
-                <header className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3 flex-shrink-0">
-                    <div>
-                        <h1 className="text-2xl md:text-2xl font-black text-gray-900 tracking-tight">VENTAS</h1>
-                        <p className="text-xs text-gray-600 font-bold uppercase tracking-widest">Operativa Diaria</p>
+        <div
+            className="flex flex-col md:flex-row bg-gray-100 relative overflow-hidden
+              max-md:fixed max-md:inset-x-0 max-md:top-0 max-md:bottom-[calc(var(--mobile-nav-h)+env(safe-area-inset-bottom,0px))]
+              md:relative md:h-screen"
+        >
+            {/* PRODUCTS ZONE — must keep flex-1 + min-h-0 so it never collapses on real phones */}
+            <div className="flex-1 flex flex-col min-h-0 basis-0 p-3 overflow-hidden">
+                <header className="flex flex-col gap-2 mb-2 flex-shrink-0">
+                    <div className="flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                            <h1 className="text-xl md:text-2xl font-black text-gray-900 tracking-tight">VENTAS</h1>
+                            <p className="hidden md:block text-xs text-gray-600 font-bold uppercase tracking-widest">Operativa Diaria</p>
+                        </div>
+                        <div className="flex bg-white p-1 rounded-xl shadow-sm border flex-shrink-0">
+                            <button
+                                type="button"
+                                onClick={() => { setViewMode('CARDS'); localStorage.setItem('ventas_view', 'CARDS'); }}
+                                className={`min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg transition-all ${viewMode === 'CARDS' ? 'bg-blue-600 text-white' : 'text-gray-500 active:bg-gray-100'}`}
+                                aria-label="Vista tarjetas"
+                                aria-pressed={viewMode === 'CARDS'}
+                            >
+                                <Grid className="w-5 h-5" />
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => { setViewMode('LIST'); localStorage.setItem('ventas_view', 'LIST'); }}
+                                className={`min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg transition-all ${viewMode === 'LIST' ? 'bg-blue-600 text-white' : 'text-gray-500 active:bg-gray-100'}`}
+                                aria-label="Vista lista"
+                                aria-pressed={viewMode === 'LIST'}
+                            >
+                                <List className="w-5 h-5" />
+                            </button>
+                        </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2">
-                        <Link href="/personas?accion=cobrar" className="flex items-center gap-2 px-3.5 py-2.5 min-h-11 bg-green-100 text-green-700 rounded-xl text-sm font-bold hover:bg-green-200 active:bg-green-200 transition-all">
-                            <DollarSign className="w-5 h-5" /> Cobrar fiado
+                    <div className="flex gap-2 overflow-x-auto pb-0.5 -mx-0.5 px-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                        <Link href="/personas?accion=cobrar" className="flex items-center gap-1.5 px-3 py-2 min-h-10 shrink-0 bg-green-100 text-green-700 rounded-xl text-sm font-bold active:bg-green-200">
+                            <DollarSign className="w-4 h-4" /> Cobrar fiado
                         </Link>
-                        <Link href="/personas?accion=pagar" className="flex items-center gap-2 px-3.5 py-2.5 min-h-11 bg-purple-100 text-purple-700 rounded-xl text-sm font-bold hover:bg-purple-200 active:bg-purple-200 transition-all">
-                            <CreditCard className="w-5 h-5" /> Pagar deuda
+                        <Link href="/personas?accion=pagar" className="flex items-center gap-1.5 px-3 py-2 min-h-10 shrink-0 bg-purple-100 text-purple-700 rounded-xl text-sm font-bold active:bg-purple-200">
+                            <CreditCard className="w-4 h-4" /> Pagar deuda
                         </Link>
-                        <Link href="/compras" className="flex items-center gap-2 px-3.5 py-2.5 min-h-11 bg-red-50 text-red-600 rounded-xl text-sm font-bold hover:bg-red-100 active:bg-red-100 transition-all">
-                            <TrendingDown className="w-5 h-5" /> Nuevo Gasto
+                        <Link href="/compras" className="flex items-center gap-1.5 px-3 py-2 min-h-10 shrink-0 bg-red-50 text-red-600 rounded-xl text-sm font-bold active:bg-red-100">
+                            <TrendingDown className="w-4 h-4" /> Nuevo Gasto
                         </Link>
                     </div>
                 </header>
 
-                <div className="flex flex-col md:flex-row gap-2 mb-3">
-                    <div className="flex-1 min-w-0">
-                        <SearchInput
-                            value={productSearch}
-                            onChange={setProductSearch}
-                            placeholder="Buscar producto..."
-                            onKeyDown={(e) => {
-                                if (e.key === 'Enter' && filteredProducts.length === 1) {
-                                    addToCart(filteredProducts[0]);
-                                    setProductSearch('');
-                                }
-                            }}
-                        />
-                    </div>
-                    <div className="flex bg-white p-1 rounded-xl shadow-sm border h-fit flex-shrink-0 self-start">
-                        <button
-                            onClick={() => { setViewMode('CARDS'); typeof window !== 'undefined' && localStorage.setItem('ventas_view', 'CARDS'); }}
-                            className={`min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg transition-all ${viewMode === 'CARDS' ? 'bg-blue-600 text-white' : 'text-gray-500 hover:text-gray-800'}`}
-                            aria-label="Vista tarjetas"
-                        >
-                            <Grid className="w-5 h-5" />
-                        </button>
-                        <button
-                            onClick={() => { setViewMode('LIST'); typeof window !== 'undefined' && localStorage.setItem('ventas_view', 'LIST'); }}
-                            className={`min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg transition-all ${viewMode === 'LIST' ? 'bg-blue-600 text-white' : 'text-gray-500 hover:text-gray-800'}`}
-                            aria-label="Vista lista"
-                        >
-                            <List className="w-5 h-5" />
-                        </button>
-                    </div>
+                <div className="mb-2 flex-shrink-0">
+                    <SearchInput
+                        value={productSearch}
+                        onChange={setProductSearch}
+                        placeholder="Buscar producto..."
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter' && filteredProducts.length === 1) {
+                                addToCart(filteredProducts[0]);
+                                setProductSearch('');
+                            }
+                        }}
+                    />
                 </div>
 
                 {uniqueCategories.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mb-3">
+                    <div className="flex gap-2 mb-2 overflow-x-auto flex-shrink-0 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                         <button
+                            type="button"
                             onClick={() => setCategoryFilter('ALL')}
-                            className={`px-3.5 py-2 min-h-10 rounded-xl text-sm font-bold transition-colors ${categoryFilter === 'ALL' ? 'bg-gray-800 text-white' : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'}`}
+                            className={`px-3 py-2 min-h-10 shrink-0 rounded-xl text-sm font-bold transition-colors ${categoryFilter === 'ALL' ? 'bg-gray-800 text-white' : 'bg-white border border-gray-200 text-gray-700'}`}
                         >
                             Todas
                         </button>
                         {uniqueCategories.map(c => (
                             <button
+                                type="button"
                                 key={c.id}
                                 onClick={() => setCategoryFilter(c.id)}
-                                className={`px-3.5 py-2 min-h-10 rounded-xl text-sm font-bold transition-colors ${categoryFilter === c.id ? 'bg-blue-600 text-white' : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'}`}
+                                className={`px-3 py-2 min-h-10 shrink-0 rounded-xl text-sm font-bold transition-colors ${categoryFilter === c.id ? 'bg-blue-600 text-white' : 'bg-white border border-gray-200 text-gray-700'}`}
                             >
                                 {c.name}
                             </button>
@@ -342,8 +353,18 @@ export default function SalesPage() {
                     <div className="flex-1 min-h-0 flex items-center justify-center">
                         <div className="animate-spin rounded-full h-10 w-10 border-4 border-blue-600 border-t-transparent"></div>
                     </div>
+                ) : filteredProducts.length === 0 ? (
+                    <div className="flex-1 min-h-0 flex items-center justify-center text-gray-500 text-sm font-medium px-4 text-center">
+                        No hay productos para mostrar
+                    </div>
                 ) : (
-                    <div className={`flex-1 min-h-0 overflow-auto p-0.5 ${viewMode === 'CARDS' ? 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 md:gap-2 content-start' : 'flex flex-col gap-2 md:gap-1'}`}>
+                    <div
+                        className={`flex-1 min-h-0 overflow-y-auto overscroll-contain p-0.5 ${
+                            viewMode === 'CARDS'
+                                ? 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 md:gap-2 content-start auto-rows-min'
+                                : 'flex flex-col gap-2 md:gap-1'
+                        }`}
+                    >
                         {filteredProducts.map((product) => (
                             <ProductCard
                                 key={product.id}
@@ -356,45 +377,52 @@ export default function SalesPage() {
                 )}
             </div>
 
-            <div className="w-full md:w-80 bg-white shadow-xl z-10 flex flex-col h-[38vh] md:h-screen border-t md:border-l border-gray-200 flex-shrink-0">
-                <div className="px-3 py-2.5 bg-gray-50 border-b border-gray-200 flex justify-between items-center min-h-12">
-                    <h2 className="text-base font-bold text-gray-800">Ticket</h2>
+            {/* TICKET — capped on mobile so products keep most of the screen */}
+            <div className="w-full md:w-80 bg-white shadow-xl z-10 flex flex-col flex-shrink-0 border-t md:border-l border-gray-200
+              max-md:h-[32dvh] max-md:max-h-[280px] max-md:min-h-[180px] md:h-screen">
+                <div className="px-3 py-2 bg-gray-50 border-b border-gray-200 flex justify-between items-center flex-shrink-0">
+                    <h2 className="text-base font-bold text-gray-800">
+                        Ticket{cart.length > 0 ? ` (${cart.length})` : ''}
+                    </h2>
                     {cart.length > 0 && (
-                        <button onClick={() => { if (confirm('¿Vaciar todo el carrito?')) clearCart(); }} className="text-sm font-bold text-red-600 hover:text-red-700 px-2 py-1 min-h-10">Limpiar</button>
+                        <button type="button" onClick={() => { if (confirm('¿Vaciar todo el carrito?')) clearCart(); }} className="text-sm font-bold text-red-600 px-2 py-1 min-h-10">Limpiar</button>
                     )}
                 </div>
-                <div className="flex-1 min-h-0 overflow-y-auto px-2.5 py-2 space-y-2">
+                <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-2.5 py-2 space-y-2">
+                    {cart.length === 0 && (
+                        <p className="text-center text-gray-400 text-sm py-4">Tocá un producto para agregarlo</p>
+                    )}
                     {cart.map((item, idx) => (
                         <div key={idx} className="flex justify-between items-center gap-2 text-sm py-1.5 border-b border-gray-50">
                             <div className="min-w-0 flex-1">
                                 <div className="font-semibold text-gray-800 truncate text-sm">{item.name}</div>
                                 <div className="flex items-center gap-2 mt-1">
-                                    <button type="button" onClick={() => { const step = item.quantity >= 1 ? 1 : 0.001; const next = item.quantity - step; if (next <= 0) setCart(prev => prev.filter((_, i) => i !== idx)); else setCart(prev => prev.map((it, i) => i === idx ? { ...it, quantity: next } : it)); }} className="min-w-10 min-h-10 w-10 h-10 rounded-lg bg-gray-100 hover:bg-gray-200 active:bg-gray-200 flex items-center justify-center text-gray-700 font-bold leading-none text-lg">−</button>
+                                    <button type="button" onClick={() => { const step = item.quantity >= 1 ? 1 : 0.001; const next = item.quantity - step; if (next <= 0) setCart(prev => prev.filter((_, i) => i !== idx)); else setCart(prev => prev.map((it, i) => i === idx ? { ...it, quantity: next } : it)); }} className="min-w-10 min-h-10 w-10 h-10 rounded-lg bg-gray-100 active:bg-gray-200 flex items-center justify-center text-gray-700 font-bold leading-none text-lg">−</button>
                                     <span className="text-sm text-gray-800 tabular-nums min-w-[2.5ch] text-center font-semibold">
                                         {item.quantity >= 1 ? Math.round(item.quantity) : item.quantity}
                                         {(item as ProductWithCategory).units?.symbol && (
                                             <span className="text-gray-500 ml-0.5">{(item as ProductWithCategory).units!.symbol}</span>
                                         )}
                                     </span>
-                                    <button type="button" onClick={() => setCart(prev => prev.map((it, i) => i === idx ? { ...it, quantity: it.quantity + (it.quantity >= 1 ? 1 : 0.001) } : it))} className="min-w-10 min-h-10 w-10 h-10 rounded-lg bg-gray-100 hover:bg-gray-200 active:bg-gray-200 flex items-center justify-center text-gray-700 font-bold leading-none text-lg">+</button>
+                                    <button type="button" onClick={() => setCart(prev => prev.map((it, i) => i === idx ? { ...it, quantity: it.quantity + (it.quantity >= 1 ? 1 : 0.001) } : it))} className="min-w-10 min-h-10 w-10 h-10 rounded-lg bg-gray-100 active:bg-gray-200 flex items-center justify-center text-gray-700 font-bold leading-none text-lg">+</button>
                                 </div>
                             </div>
                             <div className="flex items-center gap-1 flex-shrink-0">
                                 <span className="font-bold text-gray-900 text-sm">${(item.price * item.quantity).toLocaleString()}</span>
-                                <button type="button" onClick={() => removeFromCart(idx)} className="text-red-500 hover:text-red-600 min-h-10 min-w-10 inline-flex items-center justify-center text-xl" aria-label="Quitar">&times;</button>
+                                <button type="button" onClick={() => removeFromCart(idx)} className="text-red-500 min-h-10 min-w-10 inline-flex items-center justify-center text-xl" aria-label="Quitar">&times;</button>
                             </div>
                         </div>
                     ))}
                 </div>
-                <div className="px-3 py-3 bg-gray-50 border-t border-gray-200 space-y-2.5">
+                <div className="px-3 py-2.5 bg-gray-50 border-t border-gray-200 space-y-2 flex-shrink-0">
                     <div className="flex justify-between items-center text-lg font-bold text-gray-900">
                         <span>Total</span>
                         <span>${calculateTotal().toLocaleString()}</span>
                     </div>
                     <div className="grid grid-cols-5 gap-1">
-                        <button type="button" onClick={() => { const t = calculateTotal(); if (cart.length === 0) return; setPayments([{ method: 'CASH', amount: t }]); setCurrentAmountInput('0'); setSelectedCustomer(null); setShowCustomerSelection(false); setShowPaymentModal(true); }} disabled={cart.length === 0} className="col-span-2 py-3.5 min-h-12 bg-emerald-600 hover:bg-emerald-700 disabled:bg-gray-300 text-white text-sm font-bold rounded-l-xl transition-all" title="Cobrar todo en efectivo">Efectivo</button>
-                        <button type="button" onClick={() => { const t = calculateTotal(); if (cart.length === 0) return; setPayments([{ method: 'TRANSFER', amount: t }]); setCurrentAmountInput('0'); setSelectedCustomer(null); setShowCustomerSelection(false); setShowPaymentModal(true); }} disabled={cart.length === 0} className="col-span-2 py-3.5 min-h-12 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 text-white text-sm font-bold rounded-none transition-all" title="Cobrar todo en transferencia">Transf.</button>
-                        <button onClick={initiateCheckout} disabled={cart.length === 0} className="py-3.5 min-h-12 bg-gray-700 hover:bg-gray-800 disabled:bg-gray-300 text-white text-sm font-bold rounded-r-xl transition-all" title="Dividir pago / Otros">+</button>
+                        <button type="button" onClick={() => { const t = calculateTotal(); if (cart.length === 0) return; setPayments([{ method: 'CASH', amount: t }]); setCurrentAmountInput('0'); setSelectedCustomer(null); setShowCustomerSelection(false); setShowPaymentModal(true); }} disabled={cart.length === 0} className="col-span-2 py-3 min-h-12 bg-emerald-600 active:bg-emerald-700 disabled:bg-gray-300 text-white text-sm font-bold rounded-l-xl transition-all" title="Cobrar todo en efectivo">Efectivo</button>
+                        <button type="button" onClick={() => { const t = calculateTotal(); if (cart.length === 0) return; setPayments([{ method: 'TRANSFER', amount: t }]); setCurrentAmountInput('0'); setSelectedCustomer(null); setShowCustomerSelection(false); setShowPaymentModal(true); }} disabled={cart.length === 0} className="col-span-2 py-3 min-h-12 bg-blue-600 active:bg-blue-700 disabled:bg-gray-300 text-white text-sm font-bold rounded-none transition-all" title="Cobrar todo en transferencia">Transf.</button>
+                        <button type="button" onClick={initiateCheckout} disabled={cart.length === 0} className="py-3 min-h-12 bg-gray-700 active:bg-gray-800 disabled:bg-gray-300 text-white text-sm font-bold rounded-r-xl transition-all" title="Dividir pago / Otros">+</button>
                     </div>
                 </div>
             </div>

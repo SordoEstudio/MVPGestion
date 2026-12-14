@@ -55,7 +55,7 @@ export function ProductCard({ product, viewMode, onClick, actions, showStock }: 
   const baseClass = `flex items-center bg-white rounded-xl shadow-sm border border-gray-100 transition-all text-left group
     ${cardsView ? 'flex-col justify-center p-4 md:p-3 text-center min-h-[7.5rem] md:min-h-0' : 'p-3 md:p-2 gap-3 md:gap-2 min-h-14'}
     ${viewMode === 'GRID' ? 'rounded-2xl p-4' : ''}
-    ${onClick ? 'hover:shadow hover:bg-blue-50/50 active:scale-[0.98] active:bg-blue-50 cursor-pointer' : ''} relative`;
+    ${onClick ? 'hover:shadow hover:bg-blue-50/50 active:scale-[0.98] active:bg-blue-50 cursor-pointer touch-manipulation select-none' : ''} relative`;
 
   if (onClick) {
     return <button type="button" onClick={onClick} className={baseClass}>{content}</button>;

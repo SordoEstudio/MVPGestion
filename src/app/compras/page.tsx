@@ -186,7 +186,9 @@ export default function ExpensesPage() {
     const filteredProducts = products.filter(p => p.name.toLowerCase().includes(productSearch.toLowerCase()));
 
     return (
-        <div className="min-h-[calc(100dvh-var(--mobile-nav-h)-env(safe-area-inset-bottom))] md:min-h-screen bg-gray-50 flex flex-col md:flex-row p-3 md:p-4 gap-3 md:gap-4 h-[calc(100dvh-var(--mobile-nav-h)-env(safe-area-inset-bottom))] md:h-screen overflow-hidden">
+        <div className="bg-gray-50 flex flex-col md:flex-row p-3 md:p-4 gap-3 md:gap-4 overflow-hidden
+          max-md:fixed max-md:inset-x-0 max-md:top-0 max-md:bottom-[calc(var(--mobile-nav-h)+env(safe-area-inset-bottom,0px))]
+          md:relative md:h-screen md:min-h-screen">
 
             {/* LEFT: INPUT AREA */}
             <div className="flex-1 flex flex-col bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden min-h-0">

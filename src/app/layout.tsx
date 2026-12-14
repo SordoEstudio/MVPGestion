@@ -138,7 +138,9 @@ function LayoutContent({
   const desktopPad = showSidebar
     ? (sidebarOpen ? 'md:pl-56' : 'md:pl-16')
     : '';
-  const mobileBottomPad = showMobileBottomNav
+  // Ventas/Compras usan shell fixed sobre la bottom nav; el resto necesita padding inferior
+  const fullBleedMobile = pathname === '/ventas' || pathname === '/compras';
+  const mobileBottomPad = showMobileBottomNav && !fullBleedMobile
     ? 'pb-[calc(var(--mobile-nav-h)+env(safe-area-inset-bottom))] md:pb-0'
     : '';
 
